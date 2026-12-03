@@ -22,7 +22,7 @@
     <div class="container nav-wrap">
 
       <a class="brand" href="/">
-        <span class="brand-mark"></span>
+        <span class="brand-mark" aria-hidden="true"></span>
 
         <span>
           <strong>Chain2025</strong>
@@ -42,7 +42,12 @@
     </div>
   </header>
 
+
   <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
 
     <section class="hero">
 
@@ -60,14 +65,16 @@
           </h1>
 
           <p>
-            Die Chain2025 Chronik bildet den strukturierten Einstieg
-            in technische Ereignisse, Releases, Engine-Aktivitäten,
-            Validator-Zustände und Audit-Referenzen.
+            Die Chain2025 Chronik verbindet technische
+            Ereignisse, Releases, Engine-Aktivitäten,
+            Validator-Zustände und Audit-Referenzen in
+            einer nachvollziehbaren Systemhistorie.
           </p>
 
           <div class="actions">
-            <a class="button primary" href="#chronicle">
-              Chronik öffnen
+
+            <a class="button primary" href="#live-chronicle">
+              Live-Chronik öffnen
             </a>
 
             <a class="button" href="/explorer/">
@@ -77,9 +84,11 @@
             <a class="button" href="/engine/">
               Engine
             </a>
+
           </div>
 
         </div>
+
 
         <aside class="system-panel">
 
@@ -103,8 +112,8 @@
           </div>
 
           <div class="status-row">
-            <span>Audit</span>
-            <strong>Reference Layer</strong>
+            <span>Data Source</span>
+            <strong>chronik.json</strong>
           </div>
 
           <div class="identity">
@@ -117,6 +126,10 @@
       </div>
     </section>
 
+
+    <!-- =====================================================
+         CHRONIK CATEGORIES
+         ===================================================== -->
 
     <section class="section" id="chronicle">
 
@@ -132,8 +145,8 @@
 
           <p>
             Die Chronik trennt unterschiedliche Ereignistypen
-            voneinander und schafft damit eine klare Grundlage
-            für spätere verifizierbare Einträge.
+            voneinander und schafft eine klare Grundlage für
+            nachvollziehbare Systemereignisse.
           </p>
 
         </div>
@@ -142,76 +155,87 @@
         <div class="card-grid">
 
           <article class="card">
+
             <span class="number">01</span>
 
             <h3>Genesis</h3>
 
             <p>
-              Bereich für Initialisierung, grundlegende
-              Konfigurationen und definierte Ausgangszustände.
+              Initialisierung, grundlegende Konfigurationen
+              und definierte Ausgangszustände.
             </p>
 
             <strong>Genesis History</strong>
+
           </article>
 
 
           <article class="card">
+
             <span class="number">02</span>
 
             <h3>Releases</h3>
 
             <p>
-              Strukturierter Bereich für veröffentlichte
-              Versionen und zugehörige technische Referenzen.
+              Veröffentlichte Versionen und zugehörige
+              technische Referenzen.
             </p>
 
             <strong>Release History</strong>
+
           </article>
 
 
           <article class="card">
+
             <span class="number">03</span>
 
             <h3>Engine</h3>
 
             <p>
-              Ereignisse und Referenzen im Zusammenhang mit
-              Runtime, Scheduler, State und Execution Layer.
+              Ereignisse im Zusammenhang mit Runtime,
+              Scheduler, State und Execution Layer.
             </p>
 
             <strong>Engine Events</strong>
+
           </article>
 
 
           <article class="card">
+
             <span class="number">04</span>
 
             <h3>Validator</h3>
 
             <p>
-              Bereich für nachvollziehbare Validator-bezogene
-              Systeminformationen und Zustandsreferenzen.
+              Validator-bezogene Systeminformationen
+              und nachvollziehbare Zustandsreferenzen.
             </p>
 
             <strong>Validator History</strong>
+
           </article>
 
 
           <article class="card">
+
             <span class="number">05</span>
 
             <h3>Audit</h3>
 
             <p>
-              Technische Audit- und Verifikationsreferenzen
-              für dokumentierte Systemzustände.
+              Audit- und Verifikationsreferenzen für
+              dokumentierte Systemzustände.
             </p>
 
             <strong>Audit References</strong>
+
           </article>
 
 
           <article class="card">
+
             <span class="number">06</span>
 
             <h3>System</h3>
@@ -222,6 +246,7 @@
             </p>
 
             <strong>System History</strong>
+
           </article>
 
         </div>
@@ -229,6 +254,10 @@
       </div>
     </section>
 
+
+    <!-- =====================================================
+         RECORD MODEL
+         ===================================================== -->
 
     <section class="section architecture">
 
@@ -241,13 +270,13 @@
           </span>
 
           <h2>
-            Klare Struktur für spätere Chronik-Einträge.
+            Strukturierte Ereignisse mit Zeitbezug.
           </h2>
 
           <p>
-            Die Oberfläche ist vorbereitet, um reale Ereignisse
-            später mit Zeitstempel, Kategorie, Referenz und
-            Verifikationsstatus zu dokumentieren.
+            Chronik-Einträge verbinden Ereignis-ID,
+            Beschreibung und Zeitstempel. Die Darstellung
+            wird aus der vorhandenen JSON-Datenquelle erzeugt.
           </p>
 
         </div>
@@ -261,8 +290,8 @@
           </div>
 
           <div>
-            <span>Release</span>
-            <strong>Version History</strong>
+            <span>Echo</span>
+            <strong>Operational Events</strong>
           </div>
 
           <div>
@@ -276,8 +305,8 @@
           </div>
 
           <div>
-            <span>Audit</span>
-            <strong>Verification</strong>
+            <span>Closure</span>
+            <strong>Cycle Completion</strong>
           </div>
 
         </div>
@@ -286,36 +315,41 @@
     </section>
 
 
-    <section class="section">
+    <!-- =====================================================
+         LIVE CHRONICLE
+         ===================================================== -->
+
+    <section class="section" id="live-chronicle">
 
       <div class="container">
 
         <div class="section-heading">
 
-          <span>03 / ENTRIES</span>
+          <span>03 / LIVE CHRONICLE</span>
 
           <h2>
-            Chronik-Einträge.
+            Chronik-Einträge aus der Systemquelle.
           </h2>
 
           <p>
-            In dieser ersten Version werden bewusst keine
-            historischen Ereignisse simuliert. Verifizierte
-            Einträge können später aus vorhandenen technischen
-            Aufzeichnungen ergänzt werden.
+            Die Timeline wird direkt aus
+            <code>chronik.json</code> geladen.
+            Die gespeicherten Ereignisse werden anhand ihrer
+            Zeitstempel chronologisch sortiert.
           </p>
 
         </div>
 
-        <div class="system-panel">
 
-          <div class="panel-head">
-            CHRONICLE ENTRIES
-          </div>
+        <div
+          id="timeline"
+          class="chronicle-timeline"
+          aria-live="polite"
+          aria-label="Chain2025 Chronik"
+        >
 
-          <div class="status-row">
-            <span>Aktueller Zustand</span>
-            <strong>Bereit für verifizierte Einträge</strong>
+          <div class="timeline-status">
+            Chronik wird geladen...
           </div>
 
         </div>
@@ -326,36 +360,374 @@
   </main>
 
 
+  <!-- =======================================================
+       FOOTER
+       ======================================================= -->
+
   <footer class="site-footer">
 
     <div class="container footer-grid">
 
       <div>
+
         <strong>Chain2025 Chronik</strong>
-        <p>CoreCraft Genesis Technical Infrastructure</p>
+
+        <p>
+          CoreCraft Genesis Technical Infrastructure
+        </p>
+
       </div>
 
+
       <div>
+
         <strong>Platform</strong>
-        <a href="/">Chain2025</a>
-        <a href="/docs_chain2025/">Dokumentation</a>
-        <a href="/explorer/">Explorer</a>
+
+        <a href="/">
+          Chain2025
+        </a>
+
+        <a href="/docs_chain2025/">
+          Dokumentation
+        </a>
+
+        <a href="/explorer/">
+          Explorer
+        </a>
+
       </div>
 
+
       <div>
+
         <strong>Systems</strong>
-        <a href="/engine/">Engine</a>
-        <a href="/rituale/">Rituale</a>
-        <a href="/viewer/">Viewer</a>
+
+        <a href="/engine/">
+          Engine
+        </a>
+
+        <a href="/rituale/">
+          Rituale
+        </a>
+
+        <a href="/viewer/">
+          Viewer
+        </a>
+
       </div>
 
     </div>
+
 
     <div class="container footer-bottom">
       © 2026 CoreCraft Genesis · Chain2025 Chronik
     </div>
 
   </footer>
+
+
+  <!-- =======================================================
+       LIVE CHRONICLE LOADER
+       ======================================================= -->
+
+  <script>
+    async function loadChronik() {
+      const timeline =
+        document.getElementById('timeline');
+
+      if (!timeline) {
+        return;
+      }
+
+
+      function showStatus(
+        message,
+        isError = false
+      ) {
+        timeline.replaceChildren();
+
+        const status =
+          document.createElement('div');
+
+        status.className =
+          'timeline-status';
+
+        if (isError) {
+          status.classList.add('error');
+        }
+
+        status.textContent = message;
+
+        timeline.appendChild(status);
+      }
+
+
+      try {
+        const response =
+          await fetch(
+            'chronik.json',
+            {
+              cache: 'no-store'
+            }
+          );
+
+
+        if (!response.ok) {
+          throw new Error(
+            `HTTP ${response.status}`
+          );
+        }
+
+
+        const data =
+          await response.json();
+
+
+        if (
+          !data ||
+          !data.chain2025
+        ) {
+          throw new Error(
+            'chain2025 fehlt in chronik.json'
+          );
+        }
+
+
+        const chain =
+          data.chain2025;
+
+
+        const events = [];
+
+
+        if (chain.genesis) {
+          events.push(
+            chain.genesis
+          );
+        }
+
+
+        if (
+          Array.isArray(chain.echo)
+        ) {
+          events.push(
+            ...chain.echo
+          );
+        }
+
+
+        if (chain.closure) {
+          events.push(
+            chain.closure
+          );
+        }
+
+
+        const validEvents =
+          events.filter(
+            (event) => {
+              return (
+                event &&
+                typeof event.id === 'string' &&
+                typeof event.title === 'string' &&
+                typeof event.description === 'string' &&
+                typeof event.timestamp === 'string'
+              );
+            }
+          );
+
+
+        validEvents.sort(
+          (a, b) => {
+            return (
+              new Date(
+                a.timestamp
+              ).getTime() -
+              new Date(
+                b.timestamp
+              ).getTime()
+            );
+          }
+        );
+
+
+        timeline.replaceChildren();
+
+
+        if (
+          validEvents.length === 0
+        ) {
+          showStatus(
+            'Keine Chronik-Einträge verfügbar.'
+          );
+
+          return;
+        }
+
+
+        validEvents.forEach(
+          (event, index) => {
+
+            const entry =
+              document.createElement(
+                'article'
+              );
+
+            entry.className =
+              'timeline-entry';
+
+
+            if (
+              index ===
+              validEvents.length - 1
+            ) {
+              entry.classList.add(
+                'last'
+              );
+            }
+
+
+            const marker =
+              document.createElement(
+                'div'
+              );
+
+            marker.className =
+              'timeline-marker';
+
+            marker.setAttribute(
+              'aria-hidden',
+              'true'
+            );
+
+
+            const content =
+              document.createElement(
+                'div'
+              );
+
+            content.className =
+              'timeline-content';
+
+
+            const meta =
+              document.createElement(
+                'div'
+              );
+
+            meta.className =
+              'timeline-meta';
+
+
+            const id =
+              document.createElement(
+                'span'
+              );
+
+            id.className =
+              'timeline-id';
+
+            id.textContent =
+              event.id;
+
+
+            const time =
+              document.createElement(
+                'time'
+              );
+
+            time.dateTime =
+              event.timestamp;
+
+
+            const parsedDate =
+              new Date(
+                event.timestamp
+              );
+
+
+            if (
+              Number.isNaN(
+                parsedDate.getTime()
+              )
+            ) {
+              time.textContent =
+                event.timestamp;
+            }
+            else {
+              time.textContent =
+                new Intl.DateTimeFormat(
+                  'de-CH',
+                  {
+                    dateStyle: 'medium',
+                    timeStyle: 'short',
+                    timeZone: 'UTC'
+                  }
+                ).format(
+                  parsedDate
+                );
+            }
+
+
+            const title =
+              document.createElement(
+                'h3'
+              );
+
+            title.textContent =
+              event.title;
+
+
+            const description =
+              document.createElement(
+                'p'
+              );
+
+            description.textContent =
+              event.description;
+
+
+            meta.append(
+              id,
+              time
+            );
+
+
+            content.append(
+              meta,
+              title,
+              description
+            );
+
+
+            entry.append(
+              marker,
+              content
+            );
+
+
+            timeline.appendChild(
+              entry
+            );
+          }
+        );
+      }
+      catch (error) {
+        console.error(
+          'Chronik konnte nicht geladen werden:',
+          error
+        );
+
+        showStatus(
+          'Chronik konnte nicht geladen werden.',
+          true
+        );
+      }
+    }
+
+
+    loadChronik();
+  </script>
 
 </body>
 </html>

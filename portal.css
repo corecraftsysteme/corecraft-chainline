@@ -8,10 +8,15 @@
   --blue: #4ea1ff;
   --blue-dark: #1677e8;
   --green: #42d392;
+  --red: #ff9ba7;
   --max: 1180px;
+
+  color-scheme: dark;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -21,6 +26,7 @@ html {
 
 body {
   margin: 0;
+
   font-family:
     Inter,
     ui-sans-serif,
@@ -31,7 +37,11 @@ body {
     sans-serif;
 
   background:
-    radial-gradient(circle at 70% -10%, #102c4a 0, transparent 30%),
+    radial-gradient(
+      circle at 70% -10%,
+      #102c4a 0,
+      transparent 30%
+    ),
     var(--bg);
 
   color: var(--text);
@@ -43,13 +53,29 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  font-family:
+    "Cascadia Mono",
+    "SFMono-Regular",
+    Consolas,
+    ui-monospace,
+    monospace;
+}
+
 .container {
   width: min(92%, var(--max));
   margin: 0 auto;
 }
 
 
-/* HEADER */
+/* ============================================================
+   HEADER
+   ============================================================ */
 
 .site-header,
 .header {
@@ -59,6 +85,7 @@ a {
 
   background: rgba(5, 7, 10, .88);
   backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 
   border-bottom: 1px solid rgba(255,255,255,.07);
 }
@@ -87,21 +114,27 @@ a {
 .brand strong,
 .nav-brand {
   font-weight: 800;
+  letter-spacing: -.02em;
 }
 
 .brand small {
   display: block;
   color: var(--muted);
+  font-size: .78rem;
 }
 
 .brand-mark {
   width: 13px;
   height: 13px;
 
+  flex: 0 0 13px;
+
   background: var(--blue);
   border-radius: 50%;
 
-  box-shadow: 0 0 20px rgba(78,161,255,.8);
+  box-shadow:
+    0 0 8px rgba(78,161,255,.7),
+    0 0 22px rgba(78,161,255,.35);
 }
 
 .site-nav,
@@ -115,15 +148,30 @@ a {
 .nav a {
   color: var(--muted);
   font-size: .9rem;
+
+  transition:
+    color .18s ease,
+    opacity .18s ease;
 }
 
 .site-nav a:hover,
-.nav a:hover {
+.site-nav a:focus-visible,
+.nav a:hover,
+.nav a:focus-visible,
+.site-nav a[aria-current="page"] {
   color: var(--text);
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
 
-/* HERO */
+
+/* ============================================================
+   HERO
+   ============================================================ */
 
 .hero {
   padding: 120px 0 110px;
@@ -176,7 +224,6 @@ h1 span {
   flex-wrap: wrap;
 
   gap: 12px;
-
   margin-top: 30px;
 }
 
@@ -191,6 +238,16 @@ h1 span {
   border-radius: 8px;
 
   font-weight: 700;
+
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    background .18s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: #375979;
 }
 
 .button.primary {
@@ -200,8 +257,14 @@ h1 span {
   color: #001326;
 }
 
+.button.primary:hover {
+  background: #6bb0ff;
+}
 
-/* SYSTEM PANEL */
+
+/* ============================================================
+   SYSTEM PANEL
+   ============================================================ */
 
 .system-panel {
   overflow: hidden;
@@ -210,8 +273,15 @@ h1 span {
   border-radius: 18px;
 
   background:
-    linear-gradient(145deg, rgba(78,161,255,.08), transparent),
+    linear-gradient(
+      145deg,
+      rgba(78,161,255,.08),
+      transparent
+    ),
     var(--surface);
+
+  box-shadow:
+    0 24px 70px rgba(0,0,0,.22);
 }
 
 .panel-head {
@@ -221,8 +291,13 @@ h1 span {
 
   color: var(--muted);
 
-  font-family: ui-monospace, monospace;
+  font-family:
+    "Cascadia Mono",
+    ui-monospace,
+    monospace;
+
   font-size: .78rem;
+  letter-spacing: .06em;
 }
 
 .status-row {
@@ -238,6 +313,10 @@ h1 span {
 
 .status-row span {
   color: var(--muted);
+}
+
+.status-row strong {
+  text-align: right;
 }
 
 .identity {
@@ -260,7 +339,9 @@ h1 span {
 }
 
 
-/* SECTIONS */
+/* ============================================================
+   SECTIONS
+   ============================================================ */
 
 .section {
   padding: 100px 0;
@@ -280,8 +361,14 @@ h2 {
   letter-spacing: -.045em;
 }
 
+h3 {
+  color: var(--text);
+}
 
-/* CARDS */
+
+/* ============================================================
+   CARDS
+   ============================================================ */
 
 .card-grid {
   display: grid;
@@ -300,7 +387,10 @@ h2 {
 
   background: var(--surface);
 
-  transition: .2s ease;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    background .2s ease;
 }
 
 .card:hover {
@@ -313,8 +403,13 @@ h2 {
 .number {
   color: var(--blue);
 
-  font-family: ui-monospace, monospace;
+  font-family:
+    "Cascadia Mono",
+    ui-monospace,
+    monospace;
+
   font-size: .75rem;
+  letter-spacing: .06em;
 }
 
 .card h3 {
@@ -336,7 +431,9 @@ h2 {
 }
 
 
-/* ARCHITECTURE */
+/* ============================================================
+   ARCHITECTURE
+   ============================================================ */
 
 .architecture {
   border-top: 1px solid var(--line);
@@ -371,8 +468,14 @@ h2 {
   color: var(--muted);
 }
 
+.architecture-list strong {
+  text-align: right;
+}
 
-/* LEGACY PORTAL CLASSES */
+
+/* ============================================================
+   LEGACY PORTAL COMPATIBILITY
+   ============================================================ */
 
 .wrap {
   max-width: 960px;
@@ -415,7 +518,162 @@ h2 {
 }
 
 
-/* FOOTER */
+/* Generic legacy card */
+
+.tag {
+  display: inline-block;
+
+  padding: .2rem .55rem;
+
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  color: var(--blue);
+
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+
+/* ============================================================
+   CHAIN2025 CHRONICLE TIMELINE
+   ============================================================ */
+
+.chronicle-timeline {
+  position: relative;
+
+  max-width: 900px;
+  margin-top: 42px;
+}
+
+.timeline-entry {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 24px 1fr;
+
+  gap: 22px;
+}
+
+.timeline-entry::before {
+  content: "";
+
+  position: absolute;
+
+  top: 18px;
+  bottom: -18px;
+  left: 6px;
+
+  width: 1px;
+
+  background: var(--line);
+}
+
+.timeline-entry.last::before {
+  display: none;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+
+  width: 13px;
+  height: 13px;
+
+  margin-top: 18px;
+
+  border: 2px solid var(--blue);
+  border-radius: 50%;
+
+  background: var(--bg);
+
+  box-shadow:
+    0 0 8px rgba(78,161,255,.7),
+    0 0 16px rgba(78,161,255,.35);
+}
+
+.timeline-content {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--surface);
+
+  transition:
+    border-color .18s ease,
+    background .18s ease,
+    transform .18s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-2px);
+
+  border-color: #375979;
+  background: var(--surface-2);
+}
+
+.timeline-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  color: var(--muted);
+
+  font-family:
+    "Cascadia Mono",
+    ui-monospace,
+    monospace;
+
+  font-size: .76rem;
+}
+
+.timeline-meta time {
+  text-align: right;
+}
+
+.timeline-id {
+  color: var(--blue);
+
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.timeline-content h3 {
+  margin: 10px 0 6px;
+}
+
+.timeline-content p {
+  margin: 0;
+
+  color: var(--muted);
+}
+
+.timeline-status {
+  padding: 22px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.timeline-status.error {
+  border-color: #913c46;
+
+  color: var(--red);
+  background: rgba(145,60,70,.08);
+}
+
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
 
 .site-footer {
   padding: 55px 0;
@@ -434,9 +692,20 @@ h2 {
   color: var(--text);
 }
 
+.footer-grid p {
+  margin-bottom: 0;
+}
+
 .footer-grid a {
   display: block;
+
   margin: 7px 0;
+
+  transition: color .18s ease;
+}
+
+.footer-grid a:hover {
+  color: var(--text);
 }
 
 .footer-bottom {
@@ -449,7 +718,9 @@ h2 {
 }
 
 
-/* RESPONSIVE */
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
 
 @media (max-width: 900px) {
 
@@ -465,12 +736,16 @@ h2 {
   .site-nav {
     flex-wrap: wrap;
   }
+
+  .hero {
+    padding-top: 90px;
+  }
 }
 
 @media (max-width: 620px) {
 
   .hero {
-    padding-top: 80px;
+    padding: 70px 0;
   }
 
   .card-grid,
@@ -487,5 +762,69 @@ h2 {
     flex-direction: column;
 
     padding: 16px 0;
+  }
+
+  .nav {
+    align-items: flex-start;
+    flex-direction: column;
+
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .status-row,
+  .architecture-list div {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 5px;
+  }
+
+  .status-row strong,
+  .architecture-list strong {
+    text-align: left;
+  }
+
+  .timeline-meta {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 4px;
+  }
+
+  .timeline-meta time {
+    text-align: left;
+  }
+
+  .timeline-entry {
+    grid-template-columns: 18px 1fr;
+    gap: 14px;
+  }
+
+  .timeline-marker {
+    width: 11px;
+    height: 11px;
+  }
+
+  .timeline-content {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }
