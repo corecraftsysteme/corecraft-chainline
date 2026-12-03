@@ -2,71 +2,329 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Chain2025 — Chronik</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Chain2025 Engine-Module: Runtime, Scheduler, Validator, Execution Layer, Audit Engine und State Machine."
+  >
+
+  <meta name="theme-color" content="#07111f">
+
+  <title>Engine | Chain2025 | CoreCraft Genesis</title>
+
   <link rel="stylesheet" href="/portal.css">
 </head>
 
 <body>
 
-<!-- Header dynamisch laden -->
-<div id="header"></div>
-<script>
-  fetch("/header.html")
-    .then(r => r.text())
-    .then(html => document.getElementById("header").innerHTML = html)
-    .catch(err => console.error("Header konnte nicht geladen werden:", err));
-</script>
+  <header class="site-header">
+    <div class="container nav-wrap">
 
-<div class="wrap">
-  <span class="tag">Chain2025</span>
-  <h1>Chronik</h1>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
 
-  <p>Dynamische Timeline aus <code>chronik.json</code>.</p>
+        <span>
+          <strong>Chain2025</strong>
+          <small>Engine</small>
+        </span>
+      </a>
 
-  <p style="opacity:.85; margin-top:1rem;">
-    Die Chronik ist das operative Gedächtnis der Genesis‑Plattform.
-    Sie zeigt alle signierten Ereignisse, Rituale und State‑Transitions
-    in ihrer exakten zeitlichen Reihenfolge — vollständig deterministisch
-    und reproduzierbar.
-  </p>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="/docs_chain2025/">Dokumentation</a>
+        <a href="/chronik/">Chronik</a>
+        <a href="/explorer/">Explorer</a>
+        <a href="/rituale/">Rituale</a>
+        <a href="/viewer/">Viewer</a>
+        <a href="/engine/" aria-current="page">Engine</a>
+      </nav>
 
-  <div id="timeline" class="timeline"></div>
-</div>
+    </div>
+  </header>
 
-<script>
-async function loadChronik() {
-  try {
-    const response = await fetch("chronik.json");
-    const data = await response.json();
 
-    const events = [
-      data.chain2025.genesis,
-      ...data.chain2025.echo,
-      data.chain2025.closure
-    ];
+  <main>
 
-    // Sortieren nach Timestamp
-    events.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+    <section class="hero">
 
-    const timeline = document.getElementById("timeline");
-    timeline.innerHTML = events.map(ev => `
-      <div class="entry">
-        <div class="date">${ev.id}</div>
-        <div class="title">${ev.title}</div>
-        <div class="desc">${ev.description}</div>
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            CHAIN2025 / ENGINE
+          </div>
+
+          <h1>
+            Engine-Module für
+            <span>deterministische Systeme.</span>
+          </h1>
+
+          <p>
+            Die Chain2025 Engine bündelt Runtime, Scheduling,
+            Validation, Execution, Audit und State Management
+            in klar getrennten technischen Modulen.
+          </p>
+
+          <div class="actions">
+
+            <a class="button primary" href="#modules">
+              Module öffnen
+            </a>
+
+            <a class="button" href="/chronik/">
+              Chronik
+            </a>
+
+            <a class="button" href="/explorer/">
+              Explorer
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <aside class="system-panel">
+
+          <div class="panel-head">
+            ENGINE OVERVIEW
+          </div>
+
+          <div class="status-row">
+            <span>System</span>
+            <strong>Chain2025</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Layer</span>
+            <strong>Engine</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Runtime</span>
+            <strong>Available</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Validation</span>
+            <strong>Available</strong>
+          </div>
+
+          <div class="identity">
+            <span>ENGINE IDENTITY</span>
+            <code>corecraft://chain2025/engine</code>
+          </div>
+
+        </aside>
+
       </div>
-    `).join("");
+    </section>
 
-  } catch (err) {
-    console.error("Chronik konnte nicht geladen werden:", err);
-    document.getElementById("timeline").innerHTML =
-      "<p style='color:red;'>Chronik konnte nicht geladen werden.</p>";
-  }
-}
 
-loadChronik();
-</script>
+    <section class="section" id="modules">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span>01 / MODULES</span>
+
+          <h2>
+            Sechs technische Engine-Bereiche.
+          </h2>
+
+          <p>
+            Jedes Modul dokumentiert einen klar abgegrenzten
+            Teil der Chain2025-Engine-Architektur.
+          </p>
+
+        </div>
+
+
+        <div class="card-grid">
+
+          <a class="card" href="/engine/pages/runtime.html">
+            <span class="number">01</span>
+
+            <h3>Runtime</h3>
+
+            <p>
+              Laufzeitumgebung und Grundlage für die
+              deterministische Ausführung.
+            </p>
+
+            <strong>Runtime öffnen →</strong>
+          </a>
+
+
+          <a class="card" href="/engine/pages/scheduler.html">
+            <span class="number">02</span>
+
+            <h3>Scheduler</h3>
+
+            <p>
+              Struktur für kontrollierte Reihenfolge und
+              Ausführung von Engine-Operationen.
+            </p>
+
+            <strong>Scheduler öffnen →</strong>
+          </a>
+
+
+          <a class="card" href="/engine/pages/validator.html">
+            <span class="number">03</span>
+
+            <h3>Validator</h3>
+
+            <p>
+              Validierungslogik und technische Prüfung
+              definierter Systemzustände.
+            </p>
+
+            <strong>Validator öffnen →</strong>
+          </a>
+
+
+          <a class="card" href="/engine/pages/execution-layer.html">
+            <span class="number">04</span>
+
+            <h3>Execution Layer</h3>
+
+            <p>
+              Technische Ausführungsschicht innerhalb
+              der Chain2025 Engine.
+            </p>
+
+            <strong>Execution Layer öffnen →</strong>
+          </a>
+
+
+          <a class="card" href="/engine/pages/audit-engine.html">
+            <span class="number">05</span>
+
+            <h3>Audit Engine</h3>
+
+            <p>
+              Nachvollziehbarkeit und technische
+              Audit-Referenzen für Engine-Abläufe.
+            </p>
+
+            <strong>Audit Engine öffnen →</strong>
+          </a>
+
+
+          <a class="card" href="/engine/pages/state-machine.html">
+            <span class="number">06</span>
+
+            <h3>State Machine</h3>
+
+            <p>
+              Modellierung und Verwaltung definierter
+              Systemzustände und Übergänge.
+            </p>
+
+            <strong>State Machine öffnen →</strong>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="section architecture">
+
+      <div class="container architecture-grid">
+
+        <div>
+
+          <span class="section-label">
+            02 / ENGINE MODEL
+          </span>
+
+          <h2>
+            Getrennte Module, gemeinsame Systemarchitektur.
+          </h2>
+
+          <p>
+            Die Engine-Seite dient als Einstiegspunkt für die
+            vorhandenen technischen Modulbeschreibungen.
+          </p>
+
+        </div>
+
+
+        <div class="architecture-list">
+
+          <div>
+            <span>Execution</span>
+            <strong>Runtime</strong>
+          </div>
+
+          <div>
+            <span>Scheduling</span>
+            <strong>Scheduler</strong>
+          </div>
+
+          <div>
+            <span>Validation</span>
+            <strong>Validator</strong>
+          </div>
+
+          <div>
+            <span>Processing</span>
+            <strong>Execution Layer</strong>
+          </div>
+
+          <div>
+            <span>Audit</span>
+            <strong>Audit Engine</strong>
+          </div>
+
+          <div>
+            <span>State</span>
+            <strong>State Machine</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div>
+        <strong>Chain2025 Engine</strong>
+        <p>CoreCraft Genesis Technical Infrastructure</p>
+      </div>
+
+      <div>
+        <strong>Platform</strong>
+        <a href="/">Chain2025</a>
+        <a href="/docs_chain2025/">Dokumentation</a>
+        <a href="/explorer/">Explorer</a>
+      </div>
+
+      <div>
+        <strong>Systems</strong>
+        <a href="/chronik/">Chronik</a>
+        <a href="/rituale/">Rituale</a>
+        <a href="/viewer/">Viewer</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      © 2026 CoreCraft Genesis · Chain2025 Engine
+    </div>
+
+  </footer>
 
 </body>
 </html>
