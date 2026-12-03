@@ -1,62 +1,361 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Chain2025 Chronik — Dynamic Timeline</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 0; padding: 2rem; background:#05060a; color:#f5f5f5; }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    .timeline { margin-top:2rem; border-left:2px solid #333; padding-left:2rem; }
-    .entry { margin-bottom:2rem; position:relative; }
-    .entry::before {
-      content:"";
-      position:absolute;
-      left:-1.1rem;
-      top:.3rem;
-      width:12px;
-      height:12px;
-      background:#7fd4ff;
-      border-radius:50%;
-      box-shadow:0 0 8px #7fd4ff;
-    }
-    .date { font-size:.85rem; opacity:.7; }
-    .title { font-size:1.2rem; margin:.2rem 0; }
-    .desc { opacity:.85; }
-  </style>
+
+  <meta
+    name="description"
+    content="Chain2025 Systemchronik von CoreCraft Genesis: technische Ereignisse, Releases, Audit-Referenzen und nachvollziehbare Systemhistorie."
+  >
+
+  <meta name="theme-color" content="#07111f">
+
+  <title>Chronik | Chain2025 | CoreCraft Genesis</title>
+
+  <link rel="stylesheet" href="../portal.css">
 </head>
+
 <body>
-  <div class="wrap">
-    <h1>Chain2025 — Chronik</h1>
-    <p>Dynamische Timeline aus <code>chronik.json</code>.</p>
 
-    <div id="timeline" class="timeline"></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
 
-    <p style="margin-top:3rem;">
-      <a href="index.html">← Back to Home</a>
-    </p>
-  </div>
+      <a class="brand" href="/">
+        <span class="brand-mark"></span>
 
-  <script>
-    fetch("chronik.json")
-      .then(r => r.json())
-      .then(data => {
-        const t = document.getElementById("timeline");
-        const c = data.chain2025;
+        <span>
+          <strong>Chain2025</strong>
+          <small>CoreCraft Genesis</small>
+        </span>
+      </a>
 
-        function addEntry(e) {
-          t.innerHTML += `
-            <div class="entry">
-              <div class="date">${e.id}</div>
-              <div class="title">${e.title}</div>
-              <div class="desc">${e.description}</div>
-            </div>`;
-        }
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="/docs_chain2025/">Dokumentation</a>
+        <a href="/chronik/" aria-current="page">Chronik</a>
+        <a href="/explorer/">Explorer</a>
+        <a href="/rituale/">Rituale</a>
+        <a href="/viewer/">Viewer</a>
+        <a href="/engine/">Engine</a>
+      </nav>
 
-        addEntry(c.genesis);
-        c.echo.forEach(addEntry);
-        addEntry(c.closure);
-      });
-  </script>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+
+          <div class="eyebrow">
+            CHAIN2025 / SYSTEM CHRONICLE
+          </div>
+
+          <h1>
+            Systemhistorie für
+            <span>nachvollziehbare Zustände.</span>
+          </h1>
+
+          <p>
+            Die Chain2025 Chronik bildet den strukturierten Einstieg
+            in technische Ereignisse, Releases, Engine-Aktivitäten,
+            Validator-Zustände und Audit-Referenzen.
+          </p>
+
+          <div class="actions">
+            <a class="button primary" href="#chronicle">
+              Chronik öffnen
+            </a>
+
+            <a class="button" href="/explorer/">
+              Explorer
+            </a>
+
+            <a class="button" href="/engine/">
+              Engine
+            </a>
+          </div>
+
+        </div>
+
+        <aside class="system-panel">
+
+          <div class="panel-head">
+            CHRONICLE STATUS
+          </div>
+
+          <div class="status-row">
+            <span>System</span>
+            <strong>Chain2025</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Layer</span>
+            <strong>Chronicle</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Mode</span>
+            <strong>Structured History</strong>
+          </div>
+
+          <div class="status-row">
+            <span>Audit</span>
+            <strong>Reference Layer</strong>
+          </div>
+
+          <div class="identity">
+            <span>CHRONICLE IDENTITY</span>
+            <code>corecraft://chain2025/chronik</code>
+          </div>
+
+        </aside>
+
+      </div>
+    </section>
+
+
+    <section class="section" id="chronicle">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span>01 / CHRONIK</span>
+
+          <h2>
+            Technische Historie nach Systembereich.
+          </h2>
+
+          <p>
+            Die Chronik trennt unterschiedliche Ereignistypen
+            voneinander und schafft damit eine klare Grundlage
+            für spätere verifizierbare Einträge.
+          </p>
+
+        </div>
+
+
+        <div class="card-grid">
+
+          <article class="card">
+            <span class="number">01</span>
+
+            <h3>Genesis</h3>
+
+            <p>
+              Bereich für Initialisierung, grundlegende
+              Konfigurationen und definierte Ausgangszustände.
+            </p>
+
+            <strong>Genesis History</strong>
+          </article>
+
+
+          <article class="card">
+            <span class="number">02</span>
+
+            <h3>Releases</h3>
+
+            <p>
+              Strukturierter Bereich für veröffentlichte
+              Versionen und zugehörige technische Referenzen.
+            </p>
+
+            <strong>Release History</strong>
+          </article>
+
+
+          <article class="card">
+            <span class="number">03</span>
+
+            <h3>Engine</h3>
+
+            <p>
+              Ereignisse und Referenzen im Zusammenhang mit
+              Runtime, Scheduler, State und Execution Layer.
+            </p>
+
+            <strong>Engine Events</strong>
+          </article>
+
+
+          <article class="card">
+            <span class="number">04</span>
+
+            <h3>Validator</h3>
+
+            <p>
+              Bereich für nachvollziehbare Validator-bezogene
+              Systeminformationen und Zustandsreferenzen.
+            </p>
+
+            <strong>Validator History</strong>
+          </article>
+
+
+          <article class="card">
+            <span class="number">05</span>
+
+            <h3>Audit</h3>
+
+            <p>
+              Technische Audit- und Verifikationsreferenzen
+              für dokumentierte Systemzustände.
+            </p>
+
+            <strong>Audit References</strong>
+          </article>
+
+
+          <article class="card">
+            <span class="number">06</span>
+
+            <h3>System</h3>
+
+            <p>
+              Übergreifende Historie für Infrastruktur,
+              Komponenten und relevante Systemänderungen.
+            </p>
+
+            <strong>System History</strong>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="section architecture">
+
+      <div class="container architecture-grid">
+
+        <div>
+
+          <span class="section-label">
+            02 / RECORD MODEL
+          </span>
+
+          <h2>
+            Klare Struktur für spätere Chronik-Einträge.
+          </h2>
+
+          <p>
+            Die Oberfläche ist vorbereitet, um reale Ereignisse
+            später mit Zeitstempel, Kategorie, Referenz und
+            Verifikationsstatus zu dokumentieren.
+          </p>
+
+        </div>
+
+
+        <div class="architecture-list">
+
+          <div>
+            <span>Genesis</span>
+            <strong>Initialization</strong>
+          </div>
+
+          <div>
+            <span>Release</span>
+            <strong>Version History</strong>
+          </div>
+
+          <div>
+            <span>Engine</span>
+            <strong>Runtime Events</strong>
+          </div>
+
+          <div>
+            <span>Validator</span>
+            <strong>State References</strong>
+          </div>
+
+          <div>
+            <span>Audit</span>
+            <strong>Verification</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="section">
+
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span>03 / ENTRIES</span>
+
+          <h2>
+            Chronik-Einträge.
+          </h2>
+
+          <p>
+            In dieser ersten Version werden bewusst keine
+            historischen Ereignisse simuliert. Verifizierte
+            Einträge können später aus vorhandenen technischen
+            Aufzeichnungen ergänzt werden.
+          </p>
+
+        </div>
+
+        <div class="system-panel">
+
+          <div class="panel-head">
+            CHRONICLE ENTRIES
+          </div>
+
+          <div class="status-row">
+            <span>Aktueller Zustand</span>
+            <strong>Bereit für verifizierte Einträge</strong>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div>
+        <strong>Chain2025 Chronik</strong>
+        <p>CoreCraft Genesis Technical Infrastructure</p>
+      </div>
+
+      <div>
+        <strong>Platform</strong>
+        <a href="/">Chain2025</a>
+        <a href="/docs_chain2025/">Dokumentation</a>
+        <a href="/explorer/">Explorer</a>
+      </div>
+
+      <div>
+        <strong>Systems</strong>
+        <a href="/engine/">Engine</a>
+        <a href="/rituale/">Rituale</a>
+        <a href="/viewer/">Viewer</a>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      © 2026 CoreCraft Genesis · Chain2025 Chronik
+    </div>
+
+  </footer>
+
 </body>
 </html>
